@@ -1,0 +1,149 @@
+{
+    "paths": {
+        "data": "data",
+        "output": "output",
+        "suricata": "suricata.json",
+        "windows": "windows_security.json",
+        "sysmon": "sysmon.json"
+    },
+    "api": {
+        "virustotal": {
+            "api_key": "",
+            "timeout_seconds": 10,
+            "max_requests_per_run": 4
+        },
+        "abuseipdb": {
+            "api_key": "",
+            "timeout_seconds": 10,
+            "max_requests_per_run": 4,
+            "max_age_days": 30
+        },
+        "vulners": {
+            "api_key": "",
+            "timeout_seconds": 10,
+            "max_requests_per_run": 4
+        }
+    },
+    "rules": {
+        "R-01": {
+            "min_failures": 10,
+            "window_seconds": 300
+        },
+        "R-02": {
+            "min_distinct_ports": 10,
+            "window_seconds": 300
+        },
+        "R-03": {
+            "max_normal_requests": 50,
+            "window_seconds": 60
+        },
+        "R-05": {
+            "min_cvss": 7.0
+        },
+        "R-04": {
+            "patterns": [
+                {
+                    "image": "powershell.exe",
+                    "argument": "-encodedcommand"
+                },
+                {
+                    "image": "pwsh.exe",
+                    "argument": "-encodedcommand"
+                }
+            ]
+        }
+    },
+    "correlation": {
+        "C-02": {
+            "window_seconds": 300
+        },
+        "C-03": {
+            "window_seconds": 300,
+            "connection_seconds": 2,
+            "service_images": {
+                "CVE-2021-44228": ["java.exe", "javaw.exe"]
+            }
+        },
+        "C-04": {
+            "window_seconds": 300
+        },
+        "C-05": {
+            "window_seconds": 300,
+            "connection_seconds": 2
+        },
+        "C-06": {
+            "window_seconds": 120,
+            "min_requests": 6,
+            "jitter_seconds": 1,
+            "min_vt": 1,
+            "min_abuse": 75
+        }
+    },
+    "risk": {
+        "medium_from": 25,
+        "high_from": 50,
+        "critical_from": 75,
+        "base": {
+            "R-01": 30,
+            "R-02": 30,
+            "R-03": 20,
+            "R-04": 45,
+            "R-06": 35
+        },
+        "cvss_factor": 8,
+        "cvss_cap": 80,
+        "correlation_bonus": 15,
+        "intensity": [
+            [
+                2,
+                10
+            ],
+            [
+                3,
+                20
+            ]
+        ],
+        "virustotal": [
+            [
+                1,
+                10
+            ],
+            [
+                4,
+                20
+            ],
+            [
+                10,
+                30
+            ]
+        ],
+        "abuseipdb": [
+            [
+                25,
+                5
+            ],
+            [
+                50,
+                10
+            ],
+            [
+                75,
+                15
+            ]
+        ]
+    },
+    "logging": {
+        "level": "INFO",
+        "filename": "mini_siem.log"
+    },
+    "telegram": {
+        "enabled": false,
+        "bot_token": "",
+        "chat_id": "",
+        "max_messages_per_run": 10,
+        "timeout_seconds": 10
+    },
+    "excluded_networks": [
+        "192.42.0.0/16"
+    ]
+}

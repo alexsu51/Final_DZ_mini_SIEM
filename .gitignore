@@ -1,0 +1,35 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+
+# Кеш и скомпилированные файлы Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Локальная конфигурация и секреты
+config.json
+.env
+
+# Результаты работы программы
+output/*
+!output/report.json
+!output/top_ips.png
+!output/risk_levels.png
+
+# Локальные журналы
+*.log
+
+# Локальные входные данные
+data/local/
+
+# Системные файлы macOS
+.DS_Store
+
+# Локальные настройки редактора
+.vscode/
+# Локальные настройки, временные файлы и отчёты
+config.json.*
+*.tmp
+.env.*
+!.env.example
