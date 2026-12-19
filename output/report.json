@@ -1,0 +1,714 @@
+{
+  "summary": {
+    "analysis_utc": "2026-12-19T12:41:20.117635+00:00",
+    "events": 50000,
+    "detections": 14,
+    "incidents": 10,
+    "risk_levels": {
+      "low": 2,
+      "medium": 5,
+      "high": 1,
+      "critical": 2
+    },
+    "simulated_blocks": 2,
+    "top_ips": {
+      "10.0.0.103": 55,
+      "10.0.0.102": 51,
+      "198.51.100.10": 23,
+      "192.0.2.88": 23,
+      "198.51.100.11": 11
+    }
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-000005",
+      "timestamp": "2026-12-14T10:21:10.000000+00:00",
+      "hostname": "APP-01",
+      "host_ip": "10.0.0.40",
+      "src_ip": "203.0.113.42",
+      "dst_ip": "10.0.0.40",
+      "description": "В HTTP-запросе с IP 203.0.113.42 обнаружены признаки попытки эксплуатации Log4Shell (CVE-2021-44228), после чего java.exe запустил powershell.exe.",
+      "sources": [
+        "Suricata",
+        "Sysmon"
+      ],
+      "rules": [
+        "R-04",
+        "R-05"
+      ],
+      "correlations": [
+        "C-03"
+      ],
+      "risk_score": 95,
+      "risk_level": "critical",
+      "risk_components": {
+        "B": 80,
+        "I": null,
+        "T": null,
+        "C": 15,
+        "A": null
+      },
+      "process": "powershell.exe",
+      "cve_reference": "CVE-2021-44228",
+      "cvss": 10.0,
+      "exploitation": "unconfirmed",
+      "response": {
+        "actions": [
+          "log",
+          "critical_notification",
+          "simulate_block"
+        ],
+        "ip_block": {
+          "direction": "inbound",
+          "ip": "203.0.113.42",
+          "simulated": true,
+          "applied": false
+        },
+        "telegram": "sent"
+      },
+      "recommendation": "Проверьте журнал приложения и причину запуска дочернего процесса.",
+      "source_refs": {
+        "Suricata": "SID 1000002 · flow_id 1900000000021001",
+        "Sysmon": "Event ID 3 (№4681), 1 (№4685)"
+      },
+      "event_ids": [
+        "sysmon-002681",
+        "suricata-016717",
+        "sysmon-002685"
+      ]
+    },
+    {
+      "incident_id": "INC-000010",
+      "timestamp": "2026-12-14T11:13:41.532140+00:00",
+      "hostname": "LAB-05",
+      "host_ip": "192.168.100.237",
+      "src_ip": "192.168.100.237",
+      "dst_ip": "176.65.149.64",
+      "description": "ExampleClient.exe запросил домен sync-node.example.test 8 раз с интервалом 5 с и подключился к 176.65.149.64 (возможная связь с C2).",
+      "sources": [
+        "Suricata",
+        "Windows Security",
+        "Sysmon"
+      ],
+      "rules": [
+        "R-06"
+      ],
+      "correlations": [
+        "C-01",
+        "C-05",
+        "C-06"
+      ],
+      "risk_score": 85,
+      "risk_level": "critical",
+      "risk_components": {
+        "B": 35,
+        "I": null,
+        "T": 20,
+        "C": 15,
+        "A": 15
+      },
+      "virustotal_malicious": 9,
+      "abuseipdb_score": 100,
+      "process": "ExampleClient.exe",
+      "response": {
+        "actions": [
+          "log",
+          "critical_notification",
+          "simulate_block"
+        ],
+        "ip_block": {
+          "direction": "outbound",
+          "ip": "176.65.149.64",
+          "simulated": true,
+          "applied": false
+        },
+        "telegram": "sent"
+      },
+      "recommendation": "Проверьте, должен ли процесс обращаться к этому домену и IP.",
+      "source_refs": {
+        "Suricata": "SID 1000003 · flow_id 3000000000000100",
+        "Windows Security": "Event ID 4624 (№14347), 5156 (№14448)",
+        "Sysmon": "Event ID 1 (№6426), 22 × 8, 3 (№6458)"
+      },
+      "event_ids": [
+        "windows-013347",
+        "sysmon-004426",
+        "suricata-026827",
+        "suricata-026828",
+        "sysmon-004430",
+        "suricata-026846",
+        "suricata-026847",
+        "sysmon-004433",
+        "suricata-026863",
+        "suricata-026864",
+        "sysmon-004438",
+        "suricata-026880",
+        "suricata-026881",
+        "sysmon-004441",
+        "suricata-026900",
+        "suricata-026901",
+        "sysmon-004444",
+        "suricata-026915",
+        "suricata-026916",
+        "sysmon-004446",
+        "suricata-026935",
+        "suricata-026936",
+        "sysmon-004453",
+        "suricata-026952",
+        "suricata-026953",
+        "sysmon-004456",
+        "windows-013448",
+        "sysmon-004458",
+        "suricata-026985"
+      ]
+    },
+    {
+      "incident_id": "INC-000008",
+      "timestamp": "2026-12-14T10:53:00.000000+00:00",
+      "hostname": "LAB-01",
+      "host_ip": "10.0.0.50",
+      "src_ip": "192.0.2.88",
+      "dst_ip": "10.0.0.50",
+      "description": "После 12 неудачных попыток входа с IP 192.0.2.88 зарегистрирован успешный вход, а в том же сеансе запущен powershell.exe.",
+      "sources": [
+        "Suricata",
+        "Windows Security",
+        "Sysmon"
+      ],
+      "rules": [
+        "R-01",
+        "R-02",
+        "R-04"
+      ],
+      "correlations": [
+        "C-02",
+        "C-04"
+      ],
+      "risk_score": 60,
+      "risk_level": "high",
+      "risk_components": {
+        "B": 45,
+        "I": 0,
+        "T": null,
+        "C": 15,
+        "A": null
+      },
+      "process": "powershell.exe",
+      "response": {
+        "actions": [
+          "log",
+          "notify_soc"
+        ],
+        "telegram": "sent"
+      },
+      "recommendation": "Уточните у пользователя, выполнял ли он вход и запуск процесса.",
+      "source_refs": {
+        "Suricata": "flow_id 1900000000000300–1900000000000310",
+        "Windows Security": "Event ID 4625 × 12, 4624 (№12282)",
+        "Sysmon": "Event ID 1 (№5802)"
+      },
+      "event_ids": [
+        "suricata-022378",
+        "suricata-022393",
+        "suricata-022407",
+        "suricata-022420",
+        "suricata-022436",
+        "suricata-022446",
+        "suricata-022462",
+        "suricata-022475",
+        "suricata-022488",
+        "suricata-022503",
+        "suricata-022517",
+        "windows-011124",
+        "windows-011136",
+        "windows-011145",
+        "windows-011157",
+        "windows-011172",
+        "windows-011183",
+        "windows-011195",
+        "windows-011209",
+        "windows-011221",
+        "windows-011231",
+        "windows-011246",
+        "windows-011257",
+        "windows-011282",
+        "sysmon-003802"
+      ]
+    },
+    {
+      "incident_id": "INC-000002",
+      "timestamp": "2026-12-14T10:02:17.000000+00:00",
+      "hostname": "WEB-01",
+      "host_ip": "10.0.0.20",
+      "src_ip": "198.51.100.10",
+      "dst_ip": "10.0.0.20",
+      "description": "Зафиксированы сканирование портов и ошибки входа с IP 198.51.100.10.",
+      "sources": [
+        "Suricata",
+        "Windows Security"
+      ],
+      "rules": [
+        "R-01",
+        "R-02"
+      ],
+      "correlations": [
+        "C-02"
+      ],
+      "risk_score": 45,
+      "risk_level": "medium",
+      "risk_components": {
+        "B": 30,
+        "I": 0,
+        "T": null,
+        "C": 15,
+        "A": null
+      },
+      "response": {
+        "actions": [
+          "log",
+          "console_warning"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Проверьте, был ли успешный вход с того же IP.",
+      "source_refs": {
+        "Suricata": "flow_id 1900000000000000–1900000000000010",
+        "Windows Security": "Event ID 4625 × 12"
+      },
+      "event_ids": [
+        "suricata-012614",
+        "suricata-012625",
+        "suricata-012639",
+        "suricata-012655",
+        "suricata-012669",
+        "suricata-012680",
+        "suricata-012693",
+        "suricata-012709",
+        "suricata-012723",
+        "suricata-012736",
+        "suricata-012747",
+        "windows-006068",
+        "windows-006080",
+        "windows-006096",
+        "windows-006109",
+        "windows-006124",
+        "windows-006138",
+        "windows-006154",
+        "windows-006162",
+        "windows-006174",
+        "windows-006187",
+        "windows-006201",
+        "windows-006211"
+      ]
+    },
+    {
+      "incident_id": "INC-000009",
+      "timestamp": "2026-12-14T10:58:20.000000+00:00",
+      "hostname": "WS-01",
+      "host_ip": "10.0.0.101",
+      "dst_ip": "10.0.0.101",
+      "description": "Обнаружен запуск pwsh.exe с подозрительным параметром.",
+      "sources": [
+        "Sysmon"
+      ],
+      "rules": [
+        "R-04"
+      ],
+      "correlations": [],
+      "risk_score": 45,
+      "risk_level": "medium",
+      "risk_components": {
+        "B": 45,
+        "I": null,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "process": "pwsh.exe",
+      "response": {
+        "actions": [
+          "log",
+          "console_warning"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Проверьте командную строку и родительский процесс в Sysmon.",
+      "source_refs": {
+        "Sysmon": "Event ID 1 (№5955)"
+      },
+      "event_ids": [
+        "sysmon-003955"
+      ]
+    },
+    {
+      "incident_id": "INC-000003",
+      "timestamp": "2026-12-14T10:10:40.000000+00:00",
+      "host_ip": "10.0.0.30",
+      "src_ip": "198.51.100.11",
+      "dst_ip": "10.0.0.30",
+      "description": "Обнаружено сканирование портов с IP 198.51.100.11 (уникальных портов — 10).",
+      "sources": [
+        "Suricata"
+      ],
+      "rules": [
+        "R-02"
+      ],
+      "correlations": [],
+      "risk_score": 30,
+      "risk_level": "medium",
+      "risk_components": {
+        "B": 30,
+        "I": 0,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "response": {
+        "actions": [
+          "log",
+          "console_warning"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Проверьте назначение соединений и допустимость сетевой активности.",
+      "source_refs": {
+        "Suricata": "flow_id 1900000000000100–1900000000000110"
+      },
+      "event_ids": [
+        "suricata-014559",
+        "suricata-014574",
+        "suricata-014588",
+        "suricata-014599",
+        "suricata-014613",
+        "suricata-014628",
+        "suricata-014640",
+        "suricata-014654",
+        "suricata-014669",
+        "suricata-014682",
+        "suricata-014696"
+      ]
+    },
+    {
+      "incident_id": "INC-000004",
+      "timestamp": "2026-12-14T10:20:40.000000+00:00",
+      "host_ip": "10.0.0.40",
+      "src_ip": "203.0.113.15",
+      "dst_ip": "10.0.0.40",
+      "description": "Обнаружено сканирование портов с IP 203.0.113.15 (уникальных портов — 10).",
+      "sources": [
+        "Suricata"
+      ],
+      "rules": [
+        "R-02"
+      ],
+      "correlations": [],
+      "risk_score": 30,
+      "risk_level": "medium",
+      "risk_components": {
+        "B": 30,
+        "I": 0,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "response": {
+        "actions": [
+          "log",
+          "console_warning"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Проверьте назначение соединений и допустимость сетевой активности.",
+      "source_refs": {
+        "Suricata": "flow_id 1900000000000200–1900000000000210"
+      },
+      "event_ids": [
+        "suricata-016505",
+        "suricata-016516",
+        "suricata-016533",
+        "suricata-016548",
+        "suricata-016561",
+        "suricata-016574",
+        "suricata-016589",
+        "suricata-016600",
+        "suricata-016616",
+        "suricata-016631",
+        "suricata-016642"
+      ]
+    },
+    {
+      "incident_id": "INC-000007",
+      "timestamp": "2026-12-14T10:41:03.000000+00:00",
+      "hostname": "WS-01",
+      "host_ip": "10.0.0.101",
+      "src_ip": "192.0.2.77",
+      "dst_ip": "10.0.0.101",
+      "description": "Обнаружена серия неудачных попыток входа с IP 192.0.2.77 (всего 10).",
+      "sources": [
+        "Windows Security"
+      ],
+      "rules": [
+        "R-01"
+      ],
+      "correlations": [],
+      "risk_score": 30,
+      "risk_level": "medium",
+      "risk_components": {
+        "B": 30,
+        "I": 0,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "response": {
+        "actions": [
+          "log",
+          "console_warning"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Проверьте, был ли успешный вход с того же IP.",
+      "source_refs": {
+        "Windows Security": "Event ID 4625 × 10"
+      },
+      "event_ids": [
+        "windows-010013",
+        "windows-010022",
+        "windows-010037",
+        "windows-010052",
+        "windows-010067",
+        "windows-010078",
+        "windows-010090",
+        "windows-010104",
+        "windows-010115",
+        "windows-010128"
+      ]
+    },
+    {
+      "incident_id": "INC-000001",
+      "timestamp": "2026-12-14T09:41:30.000000+00:00",
+      "host_ip": "10.0.0.102",
+      "src_ip": "10.0.0.102",
+      "dst_ip": "10.0.0.10",
+      "description": "За 60 с на сервер 10.0.0.10 отправлено DNS-запросов — 51.",
+      "sources": [
+        "Suricata"
+      ],
+      "rules": [
+        "R-03"
+      ],
+      "correlations": [],
+      "risk_score": 20,
+      "risk_level": "low",
+      "risk_components": {
+        "B": 20,
+        "I": 0,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "response": {
+        "actions": [
+          "log"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Установите, какой процесс отправлял DNS-запросы.",
+      "source_refs": {
+        "Suricata": "потоков 51, первый по номеру flow_id 1600000000000399"
+      },
+      "event_ids": [
+        "suricata-008665",
+        "suricata-008670",
+        "suricata-008678",
+        "suricata-008686",
+        "suricata-008694",
+        "suricata-008701",
+        "suricata-008708",
+        "suricata-008713",
+        "suricata-008721",
+        "suricata-008728",
+        "suricata-008736",
+        "suricata-008744",
+        "suricata-008750",
+        "suricata-008759",
+        "suricata-008767",
+        "suricata-008773",
+        "suricata-008780",
+        "suricata-008789",
+        "suricata-008797",
+        "suricata-008803",
+        "suricata-008810",
+        "suricata-008817",
+        "suricata-008823",
+        "suricata-008831",
+        "suricata-008838",
+        "suricata-008845",
+        "suricata-008852",
+        "suricata-008859",
+        "suricata-008865",
+        "suricata-008873",
+        "suricata-008881",
+        "suricata-008889",
+        "suricata-008895",
+        "suricata-008903",
+        "suricata-008910",
+        "suricata-008918",
+        "suricata-008925",
+        "suricata-008930",
+        "suricata-008939",
+        "suricata-008946",
+        "suricata-008953",
+        "suricata-008960",
+        "suricata-008968",
+        "suricata-008974",
+        "suricata-008983",
+        "suricata-008991",
+        "suricata-008997",
+        "suricata-009004",
+        "suricata-009009",
+        "suricata-009018",
+        "suricata-009024"
+      ]
+    },
+    {
+      "incident_id": "INC-000006",
+      "timestamp": "2026-12-14T10:30:54.000000+00:00",
+      "host_ip": "10.0.0.103",
+      "src_ip": "10.0.0.103",
+      "dst_ip": "8.8.8.8",
+      "description": "За 60 с на сервер 8.8.8.8 отправлено DNS-запросов — 55.",
+      "sources": [
+        "Suricata"
+      ],
+      "rules": [
+        "R-03"
+      ],
+      "correlations": [
+        "C-01"
+      ],
+      "risk_score": 20,
+      "risk_level": "low",
+      "risk_components": {
+        "B": 20,
+        "I": 0,
+        "T": null,
+        "C": 0,
+        "A": null
+      },
+      "virustotal_malicious": 0,
+      "abuseipdb_score": 0,
+      "response": {
+        "actions": [
+          "log"
+        ],
+        "telegram": "not_required"
+      },
+      "recommendation": "Установите, какой процесс отправлял DNS-запросы.",
+      "source_refs": {
+        "Suricata": "flow_id 1900000000010000–1900000000010054"
+      },
+      "event_ids": [
+        "suricata-018448",
+        "suricata-018455",
+        "suricata-018459",
+        "suricata-018462",
+        "suricata-018465",
+        "suricata-018468",
+        "suricata-018474",
+        "suricata-018476",
+        "suricata-018481",
+        "suricata-018484",
+        "suricata-018490",
+        "suricata-018494",
+        "suricata-018497",
+        "suricata-018503",
+        "suricata-018508",
+        "suricata-018511",
+        "suricata-018517",
+        "suricata-018522",
+        "suricata-018527",
+        "suricata-018532",
+        "suricata-018534",
+        "suricata-018538",
+        "suricata-018543",
+        "suricata-018545",
+        "suricata-018551",
+        "suricata-018555",
+        "suricata-018559",
+        "suricata-018563",
+        "suricata-018564",
+        "suricata-018568",
+        "suricata-018573",
+        "suricata-018579",
+        "suricata-018582",
+        "suricata-018586",
+        "suricata-018591",
+        "suricata-018595",
+        "suricata-018600",
+        "suricata-018605",
+        "suricata-018609",
+        "suricata-018611",
+        "suricata-018615",
+        "suricata-018620",
+        "suricata-018627",
+        "suricata-018631",
+        "suricata-018634",
+        "suricata-018638",
+        "suricata-018642",
+        "suricata-018646",
+        "suricata-018649",
+        "suricata-018655",
+        "suricata-018660",
+        "suricata-018664",
+        "suricata-018668",
+        "suricata-018673",
+        "suricata-018677"
+      ]
+    }
+  ],
+  "sources": {
+    "suricata": {
+      "file": "suricata.json",
+      "status": "ok",
+      "records": 30000,
+      "events": 30000,
+      "origin": "synthetic"
+    },
+    "windows": {
+      "file": "windows_security.json",
+      "status": "ok",
+      "records": 15000,
+      "events": 15000,
+      "origin": "synthetic"
+    },
+    "sysmon": {
+      "file": "sysmon.json",
+      "status": "ok",
+      "records": 5000,
+      "events": 5000,
+      "origin": "synthetic"
+    },
+    "vulners": {
+      "requests": 1,
+      "statuses": {
+        "available": 1
+      }
+    },
+    "virustotal": {
+      "requests": 2,
+      "statuses": {
+        "skipped": 6,
+        "available": 2
+      }
+    },
+    "abuseipdb": {
+      "requests": 2,
+      "statuses": {
+        "skipped": 6,
+        "available": 2
+      }
+    }
+  },
+  "errors": []
+}
